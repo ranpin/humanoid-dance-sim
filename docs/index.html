@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>春晚舞蹈视频 → 物理仿真 G1 零样本跳舞 · supermimic-dance</title>
+<title>春晚舞蹈视频 → 物理仿真 G1 零样本跳舞 · humanoid-dance-sim</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕺</text></svg>">
 <!-- 共享演示页外壳（配色/页头/章节/三线表/科研插图/明暗主题，单一事实源在主站 public/demo-shell.css） -->
 <link rel="stylesheet" href="https://ranpin.github.io/demo-shell.css">
 <script src="https://ranpin.github.io/theme.js"></script>
 <meta property="og:title" content="春晚舞蹈视频 → 物理仿真 G1 零样本跳舞">
 <meta property="og:description" content="2025 春晚群舞视频经 PromptHMR + GMR 重定向后，由 SuperMimic 复现策略（CuboiLeo BONES-SEED 100k checkpoint，12.9 万条 mocap 含舞蹈训练）在 MuJoCo 物理仿真中零样本跟踪：9/9 舞者全片 39.3s 完片零失败，手臂关节 MAE 较前版降约 31%、全局漂移降 72%。纯仿真、无真机、无微调，全链 macOS 纯 CPU 可复现。">
-<meta property="og:url" content="https://ranpin.github.io/supermimic-dance/">
+<meta property="og:url" content="https://ranpin.github.io/humanoid-dance-sim/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ranpin.github.io/supermimic-dance/assets/og-image.png">
+<meta property="og:image" content="https://ranpin.github.io/humanoid-dance-sim/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   /* 页面专属视觉；结构色一律引用外壳 --ds-* 变量，不写死 hex（明暗双主题都要成立） */
@@ -54,7 +54,7 @@
         <h1>春晚舞蹈视频 → 物理仿真 G1 零样本跳舞</h1>
         <button class="ds-theme-btn" type="button" onclick="toggleTheme()" aria-label="切换明暗主题"><span class="ds-theme-icon">🌙</span></button>
       </div>
-      <p class="ds-header__sub">supermimic-dance · 2025 春晚群舞视频 → PromptHMR + GMR 重定向（9 名舞者）→ SuperMimic 复现策略（CuboiLeo BONES-SEED 100k checkpoint，12.9 万条 mocap 含舞蹈训练）在 MuJoCo 物理仿真中<b>零样本</b>跟踪 · 纯仿真、无真机、无微调</p>
+      <p class="ds-header__sub">humanoid-dance-sim · 2025 春晚群舞视频 → PromptHMR + GMR 重定向（9 名舞者）→ SuperMimic 复现策略（CuboiLeo BONES-SEED 100k checkpoint，12.9 万条 mocap 含舞蹈训练）在 MuJoCo 物理仿真中<b>零样本</b>跟踪 · 纯仿真、无真机、无微调</p>
     </div>
   </header>
 
@@ -79,7 +79,7 @@
         8s 选段完片 · <span class="sd-ok">0 失败</span> · return 0.817（9 名舞者最高）· 关节 MAE 4.8° · 对齐 MPJPE 3.8cm</figcaption>
       </figure></div>
 
-      <p class="demo-note">两条视频均为<b>零样本</b>结果：策略权重 = <a href="https://github.com/CuboiLeo/SuperMimic-Reproduced" target="_blank" rel="noopener">CuboiLeo/SuperMimic-Reproduced</a> 发布的 <b>BONES-SEED 100k checkpoint</b>（12.9 万条多样 mocap、含舞蹈训练），对本春晚舞<b>无任何微调</b>。相比前版 98k LAFAN checkpoint（仅 40 条），<b>手臂关节 MAE 降约 31%、对齐 MPJPE 与全局漂移显著改善</b>（详见「评测结果」）。<b>跟踪误差仍是诚实边界、不是 bug</b>：快速动作处手臂仍有偏差（选段关节均值 4.7–6.2°、对齐 MPJPE 3.8–5.5cm），实体与虚影的差距即零样本跟踪误差。hero 视频后段实体与虚影渐渐分开 = 纯本体感知策略的<b>世界系全局漂移</b>（舞姿本身保持同步，漂的是舞台位置）——量化见「评测结果」的根漂移列。前作 <a href="https://ranpin.github.io/spring-festival-dance-robot/" target="_blank" rel="noopener">spring-festival-dance-robot</a> 是同一支视频的运动学重定向回放（无物理），本页是它的物理版续作。</p>
+      <p class="demo-note">两条视频均为<b>零样本</b>结果：策略权重 = <a href="https://github.com/CuboiLeo/SuperMimic-Reproduced" target="_blank" rel="noopener">CuboiLeo/SuperMimic-Reproduced</a> 发布的 <b>BONES-SEED 100k checkpoint</b>（12.9 万条多样 mocap、含舞蹈训练），对本春晚舞<b>无任何微调</b>。相比前版 98k LAFAN checkpoint（仅 40 条），<b>手臂关节 MAE 降约 31%、对齐 MPJPE 与全局漂移显著改善</b>（详见「评测结果」）。<b>跟踪误差仍是诚实边界、不是 bug</b>：快速动作处手臂仍有偏差（选段关节均值 4.7–6.2°、对齐 MPJPE 3.8–5.5cm），实体与虚影的差距即零样本跟踪误差。hero 视频后段实体与虚影渐渐分开 = 纯本体感知策略的<b>世界系全局漂移</b>（舞姿本身保持同步，漂的是舞台位置）——量化见「评测结果」的根漂移列。前作 <a href="https://ranpin.github.io/humanoid-dance-replay/" target="_blank" rel="noopener">humanoid-dance-replay</a> 是同一支视频的运动学重定向回放（无物理），本页是它的物理版续作。</p>
     </section>
 
     <!-- ============ 评测结果 ============ -->
@@ -247,13 +247,13 @@
       <p class="ds-figcap">图 1 · 视频 → 物理跟踪全管线：舞蹈视频 → PromptHMR（逐舞者 SMPL-X）→ GMR 重定向（G1 29-DoF，30fps）→ 格式转换（joblib）→ SuperMimic BONES-SEED 策略（本体感知 + 未来 10 帧参考 → 关节目标）→ MuJoCo 50Hz 物理闭环；策略零样本（训练集 BONES-SEED 12.9 万条 mocap 含舞蹈，没见过本舞）</p>
 
       <p class="sec-lead"><b>输入 / 输出</b>：系统吃一段<b>单目舞蹈视频</b>（本例 39.3s 春晚群舞，检出 9 名舞者），吐<b>物理仿真中 G1 人形机器人跟踪该舞蹈的 29-DoF 关节轨迹</b>（50 Hz）+ 评测指标（return / 关节 MAE / 对齐 MPJPE / 根漂移）+ 渲染视频。逐环节 I/O：<b>PromptHMR</b>（视频帧 → 逐舞者 SMPL-X 姿态序列，Kaggle GPU 跑）；<b>GMR</b>（SMPL-X → G1 关节角 + 根位姿，30fps，IK 重定向）；<b>格式转换</b>（GMR pkl → SuperMimic joblib：<code>root_rot</code> 本就是 xyzw 四元数、<code>dof_pos</code> 本就是 Unitree SDK 关节序、米制 z-up——纯字段映射，含形状/有限性/四元数范数断言）；<b>SuperMimic 策略</b>（本体感知观测 + 未来 10 帧参考动作 → 关节位置目标，PD 控制 @50Hz）；<b>MuJoCo</b>（关节目标 → 物理状态，回灌策略构成闭环）。</p>
-      <p class="sec-note"><b>部署与复现</b>：评测/渲染全链在 <b>macOS arm64 纯 CPU</b> 本地跑通（SuperMimic-MuJoCo 官方仅在 Linux x86_64 验证，Mac 实测 43 项契约检查全过 + 评测复现发布口径 + 渲染 <code>--gl glfw</code> 可用；安装须跳过含 CUDA 包的官方 lock、按 pyproject 纯依赖装）。重推理（PromptHMR/GMR）复用前作 Kaggle 产物。完整步骤见 <a href="https://github.com/ranpin/supermimic-dance/blob/main/docs/03-复现指南.md" target="_blank" rel="noopener">REPRODUCE.md</a>。</p>
-      <p class="sec-note"><b>致谢与来源</b>：SuperMimic = Liao, Abbeel, Sreenath（UC Berkeley，arXiv 2610.28480，官方代码已于 2026-11-10 开源于 <a href="https://github.com/HybridRobotics/supermimic" target="_blank" rel="noopener">HybridRobotics/supermimic</a>）；本页跟踪策略权重 = <a href="https://github.com/CuboiLeo/SuperMimic-Reproduced" target="_blank" rel="noopener">CuboiLeo/SuperMimic-Reproduced</a> 的 BONES-SEED 100k checkpoint（MIT），CPU 评测口径与 ONNX 部署接口取自 <a href="https://github.com/panhainan2020/SuperMimic-MuJoCo" target="_blank" rel="noopener">panhainan2020/SuperMimic-MuJoCo</a> 与 <a href="https://github.com/KyrieYoung926/supermimic_deploy" target="_blank" rel="noopener">KyrieYoung926/supermimic_deploy</a>；GMR（ICRA 2026，arXiv 2510.02252）与 PromptHMR 经 <a href="https://github.com/ranpin/spring-festival-dance-robot" target="_blank" rel="noopener">spring-festival-dance-robot</a>（Datawhale every-embodied 教程复刻）vendored；相关先行工作 <a href="https://github.com/seerier/Humanoid-Motion" target="_blank" rel="noopener">seerier/Humanoid-Motion</a>（MIT，首次展示视频导出参考被 SuperMimic/BeyondMimic 零样本跟踪，本页选段与审计思路受其启发）；BONES-SEED 动作库 = bones-studio/seed（HuggingFace），LAFAN1 = Ubisoft La Forge（CC BY-NC-ND 4.0）。</p>
+      <p class="sec-note"><b>部署与复现</b>：评测/渲染全链在 <b>macOS arm64 纯 CPU</b> 本地跑通（SuperMimic-MuJoCo 官方仅在 Linux x86_64 验证，Mac 实测 43 项契约检查全过 + 评测复现发布口径 + 渲染 <code>--gl glfw</code> 可用；安装须跳过含 CUDA 包的官方 lock、按 pyproject 纯依赖装）。重推理（PromptHMR/GMR）复用前作 Kaggle 产物。完整步骤见 <a href="https://github.com/ranpin/humanoid-dance-sim/blob/main/docs/03-复现指南.md" target="_blank" rel="noopener">REPRODUCE.md</a>。</p>
+      <p class="sec-note"><b>致谢与来源</b>：SuperMimic = Liao, Abbeel, Sreenath（UC Berkeley，arXiv 2610.28480，官方代码已于 2026-11-10 开源于 <a href="https://github.com/HybridRobotics/supermimic" target="_blank" rel="noopener">HybridRobotics/supermimic</a>）；本页跟踪策略权重 = <a href="https://github.com/CuboiLeo/SuperMimic-Reproduced" target="_blank" rel="noopener">CuboiLeo/SuperMimic-Reproduced</a> 的 BONES-SEED 100k checkpoint（MIT），CPU 评测口径与 ONNX 部署接口取自 <a href="https://github.com/panhainan2020/SuperMimic-MuJoCo" target="_blank" rel="noopener">panhainan2020/SuperMimic-MuJoCo</a> 与 <a href="https://github.com/KyrieYoung926/supermimic_deploy" target="_blank" rel="noopener">KyrieYoung926/supermimic_deploy</a>；GMR（ICRA 2026，arXiv 2510.02252）与 PromptHMR 经 <a href="https://github.com/ranpin/humanoid-dance-replay" target="_blank" rel="noopener">humanoid-dance-replay</a>（Datawhale every-embodied 教程复刻）vendored；相关先行工作 <a href="https://github.com/seerier/Humanoid-Motion" target="_blank" rel="noopener">seerier/Humanoid-Motion</a>（MIT，首次展示视频导出参考被 SuperMimic/BeyondMimic 零样本跟踪，本页选段与审计思路受其启发）；BONES-SEED 动作库 = bones-studio/seed（HuggingFace），LAFAN1 = Ubisoft La Forge（CC BY-NC-ND 4.0）。</p>
       <p class="sec-note"><b>诚实定位</b>：管线非原创——「视频 → 重定向 → 物理跟踪」是人形动作跟踪生态的既定路线，可行性已被先行工作证成；本项目的增量 = <b>9 名舞者的全量评测 + 舞蹈强度选段方法 + Mac 本地纯 CPU 全链复现 + 呈现层</b>（本页与两条视频）。纯仿真趣味 demo：无真机、无训练、无微调，不构成研究贡献。</p>
     </section>
 
     <footer class="ds-footer">SuperMimic 复现策略（CuboiLeo BONES-SEED 100k checkpoint）· MuJoCo 物理仿真 · macOS arm64 纯 CPU 评测 · 纯仿真无真机<br>
-      代码、脚本与评测产物见 <a href="https://github.com/ranpin/supermimic-dance">github.com/ranpin/supermimic-dance</a> · 运动学前作 <a href="https://ranpin.github.io/spring-festival-dance-robot/">spring-festival-dance-robot</a></footer>
+      代码、脚本与评测产物见 <a href="https://github.com/ranpin/humanoid-dance-sim">github.com/ranpin/humanoid-dance-sim</a> · 运动学前作 <a href="https://ranpin.github.io/humanoid-dance-replay/">humanoid-dance-replay</a></footer>
   </div>
 </body>
 </html>

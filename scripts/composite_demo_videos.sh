@@ -16,7 +16,7 @@
 # filters default to repeating the last frame forever and -shortest alone does NOT
 # stop the muxer (learned the hard way: 175MB runaway output).
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 A="$ROOT/eval/assets"
 FF="${FFMPEG:-$ROOT/../SuperMimic-MuJoCo/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0}"
 [ -x "$FF" ] || FF=ffmpeg

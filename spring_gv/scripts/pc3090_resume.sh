@@ -9,7 +9,7 @@ export PATH="$HOME/.local/bin:$S/venv/bin:$PATH"
 export CUDA_HOME=/usr/local/cuda
 export PATH="$CUDA_HOME/bin:$PATH"
 export TORCH_CUDA_ARCH_LIST=8.6 MAX_JOBS=8
-V2R="$S/spring-festival-dance-robot/video2robot"
+V2R="$S/humanoid-dance-replay/video2robot"
 PH="$V2R/third_party/PromptHMR"
 HFWE="$S/hf_weights"
 WORK="$S/work"

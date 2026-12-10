@@ -10,7 +10,7 @@ export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 WORK="$SCRATCH/work"; mkdir -p "$WORK"
 VENV="$SCRATCH/venv"
 PY="$VENV/bin/python"; PIP="$VENV/bin/pip"
-V2R="$SCRATCH/spring-festival-dance-robot/video2robot"
+V2R="$SCRATCH/humanoid-dance-replay/video2robot"
 PH="$V2R/third_party/PromptHMR"
 GMRD="$V2R/third_party/GMR"
 HFWE="$SCRATCH/hf_weights"
@@ -36,7 +36,7 @@ fi
 
 echo "############ STEP 3: clone spring + PromptHMR deps + cp312 compiles ############"
 cd "$SCRATCH"
-[ -d spring-festival-dance-robot/.git ] || git clone https://github.com/ranpin/spring-festival-dance-robot.git || die clone
+[ -d humanoid-dance-replay/.git ] || git clone https://github.com/ranpin/humanoid-dance-replay.git || die clone
 grep -q use_gv_orient "$PH/pipeline/config.yaml" || die "GV code missing"
 if [ ! -f "$SCRATCH/.deps_done" ]; then
   uv pip install --python "$PY" -r "$PH/requirements.txt" || die PHreqs

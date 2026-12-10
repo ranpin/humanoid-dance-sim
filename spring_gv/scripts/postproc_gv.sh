@@ -8,8 +8,8 @@ SRC="$(cd "$1" && pwd)"; OUT="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 RECON=/Users/ranpin/projects/supermimic-boneseed-recon
 ASSETS="$RECON/boneseed_assets"
 PY=/Users/ranpin/projects/xinbaodao-dance/.venv-render/bin/python
-RENDER=/Users/ranpin/projects/supermimic-dance/render_formation.py
-HUMAN=/Users/ranpin/projects/spring-festival-dance-robot/docs/human_dance.mp4
+RENDER=/Users/ranpin/projects/humanoid-dance-sim/scripts/render_formation.py
+HUMAN=/Users/ranpin/projects/humanoid-dance-replay/docs/human_dance.mp4
 cd "$RECON" || die recon
 mkdir -p ckpt
 

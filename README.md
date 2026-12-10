@@ -1,10 +1,10 @@
-# supermimic-dance · 春晚舞蹈机器人（物理仿真版）
+# humanoid-dance-sim · 春晚舞蹈机器人（物理仿真版）
 
-同一支春晚群舞视频（9 位舞者、39 秒），让 **9 台宇树 G1 机器人在物理仿真里「自己平衡着真跳」**：用别人练好的强化学习「策略」（运动控制大脑）在 MuJoCo 物理世界里零样本跟踪舞蹈动作，**9/9 全片完片零摔倒**。是 [spring-festival-dance-robot](https://github.com/ranpin/spring-festival-dance-robot)（运动学回放版）的物理版续作——同一份重定向产物，从「回放关节角」升级为「物理机器人真跳」。纯仿真 demo，无真机、无微调。
+同一支春晚群舞视频（9 位舞者、39 秒），让 **9 台宇树 G1 机器人在物理仿真里「自己平衡着真跳」**：用别人练好的强化学习「策略」（运动控制大脑）在 MuJoCo 物理世界里零样本跟踪舞蹈动作，**9/9 全片完片零摔倒**。是 [humanoid-dance-replay](https://github.com/ranpin/humanoid-dance-replay)（运动学回放版）的物理版续作——同一份重定向产物，从「回放关节角」升级为「物理机器人真跳」。纯仿真 demo，无真机、无微调。
 
-> 🎬 **在线 Demo**：<https://ranpin.github.io/supermimic-dance/>
+> 🎬 **在线 Demo**：<https://ranpin.github.io/humanoid-dance-sim/>
 >
-> 🔗 **运动学回放版**：[spring-festival-dance-robot](https://github.com/ranpin/spring-festival-dance-robot) —— 提线木偶式回放，好看但不可落地真机。
+> 🔗 **运动学回放版**：[humanoid-dance-replay](https://github.com/ranpin/humanoid-dance-replay) —— 提线木偶式回放，好看但不可落地真机。
 
 ## 核心结果
 
@@ -27,11 +27,12 @@
 ## 目录结构
 
 ```
-supermimic-dance/
-├── convert_spring_dance.py       # GMR 产物 pkl → SuperMimic joblib（纯字段映射）
-├── select_excerpt.py             # rollout 滑窗选段（跟踪误差 × 舞蹈强度）
-├── render_formation.py           # 9 机同场景齐舞渲染（固定机位/提亮/取景自检）
-├── make_label.py / composite_demo_videos.sh   # 中文标签条 + ffmpeg 合成
+humanoid-dance-sim/
+├── scripts/                      # 数据转换/评测/渲染/合成脚本
+│   ├── convert_motion.py         # GMR 产物 pkl → SuperMimic joblib（纯字段映射）
+│   ├── select_excerpt.py         # rollout 滑窗选段（跟踪误差 × 舞蹈强度）
+│   ├── render_formation.py       # 9 机同场景齐舞渲染（固定机位/提亮/取景自检）
+│   └── make_label.py / composite_demo_videos.sh   # 中文标签条 + ffmpeg 合成
 ├── motions/spring/               # 9 名舞者重定向动作 + 共窗选段
 ├── eval/                         # 评测产物（evaluation.json / tracking_metrics.json）
 ├── spring_gv/                    # GV 朝向延伸实验（脚本入库，视频/输入本地 gitignored）
@@ -46,7 +47,7 @@ supermimic-dance/
 
 - SuperMimic：Liao, Abbeel, Sreenath（UC Berkeley），arXiv 2610.28480
 - SuperMimic-MuJoCo 移植与 98k checkpoint：[panhainan2020/SuperMimic-MuJoCo](https://github.com/panhainan2020/SuperMimic-MuJoCo)
-- GMR：[YanjieZe/GMR](https://github.com/YanjieZe/GMR)（ICRA 2026，arXiv 2510.02252）；PromptHMR 与 video2robot 管线：Datawhale every-embodied（经 spring-festival-dance-robot vendored）
+- GMR：[YanjieZe/GMR](https://github.com/YanjieZe/GMR)（ICRA 2026，arXiv 2510.02252）；PromptHMR 与 video2robot 管线：Datawhale every-embodied（经 humanoid-dance-replay vendored）
 - 相关先行工作：[seerier/Humanoid-Motion](https://github.com/seerier/Humanoid-Motion)（视频 → GVHMR → GMR → SuperMimic/BeyondMimic 零样本跟踪）
 - LAFAN1：Ubisoft La Forge（CC BY-NC-ND 4.0）；G1 重定向版取自 [lvhaidong/LAFAN1_Retargeting_Dataset](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset)
 - 输入视频：2025 春晚舞蹈片段（Datawhale 教程自带 dance_1.mp4）
