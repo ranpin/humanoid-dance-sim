@@ -28,15 +28,17 @@
 
 ```
 humanoid-dance-sim/
-├── scripts/                      # 数据转换/评测/渲染/合成脚本
-│   ├── convert_motion.py         # GMR 产物 pkl → SuperMimic joblib（纯字段映射）
-│   ├── select_excerpt.py         # rollout 滑窗选段（跟踪误差 × 舞蹈强度）
-│   ├── render_formation.py       # 9 机同场景齐舞渲染（固定机位/提亮/取景自检）
-│   └── make_label.py / composite_demo_videos.sh   # 中文标签条 + ffmpeg 合成
+├── scripts/                      # 数据转换/评测/渲染/合成（用途一览见 scripts/README.md）
+│   ├── convert_motion.py         # GMR pkl → SuperMimic joblib
+│   ├── select_excerpt.py         # rollout 滑窗选段
+│   ├── render_formation.py       # 9 机同场景齐舞渲染
+│   └── make_label.py / composite_demo_videos.sh   # 标签条 + 合成
 ├── motions/spring/               # 9 名舞者重定向动作 + 共窗选段
 ├── eval/                         # 评测产物（evaluation.json / tracking_metrics.json）
-├── spring_gv/                    # GV 朝向延伸实验（脚本入库，视频/输入本地 gitignored）
-└── docs/                         # 编号文档 + demo 页（index.html，Pages 部署）
+├── spring_gv/                    # GV 朝向延伸实验
+│   ├── scripts/                  # 部署/后处理脚本（canonical + 历史迭代，见其 README.md）
+│   └── videos/                   # 对比视频（本地 gitignored）
+└── docs/                         # 01-任务与方案 / 02-评测与结果 / 03-复现指南 / 04-GV朝向实验 + demo 页
 ```
 
 ## 进展与计划
