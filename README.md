@@ -1,4 +1,4 @@
-# humanoid-dance-sim · 春晚舞蹈机器人（物理仿真版）
+# humanoid-dance-sim
 
 同一支春晚群舞视频（9 位舞者、39 秒），让 **9 台宇树 G1 机器人在物理仿真里「自己平衡着真跳」**：用别人练好的强化学习「策略」（运动控制大脑）在 MuJoCo 物理世界里零样本跟踪舞蹈动作，**9/9 全片完片零摔倒**。是 [humanoid-dance-replay](https://github.com/ranpin/humanoid-dance-replay)（运动学回放版）的物理版续作——同一份重定向产物，从「回放关节角」升级为「物理机器人真跳」。纯仿真 demo，无真机、无微调。
 
@@ -39,9 +39,13 @@ humanoid-dance-sim/
 └── docs/                         # 编号文档 + demo 页（index.html，Pages 部署）
 ```
 
-## 状态
+## 进展与计划
 
-物理版基线闭环：9/9 全片零摔倒（return 0.64–0.76）。GV 朝向延伸实验定论：对干净固定机位源是负优化，好看版＝默认朝向基线 + 提亮渲染（`spring_gv/videos/spring_default_good_sbs.mp4`）。仅仿真，无真机。
+- [x] 9/9 全片物理仿真零摔倒（return 0.64–0.76）
+- [x] macOS 纯 CPU 评测复现 + 在线 demo 页
+- [x] GV 朝向实验定论（对干净固定机位源负优化）
+- [ ] 移动机位长视频漂移治理（猛男版）
+- [ ] 真机 G1 部署（需硬件）
 
 ## 致谢与来源
 
