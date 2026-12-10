@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Composite the two demo videos from rendered panels + PIL label bars.
 #
-# Prereqs (see docs/REPRODUCE.md):
+# Prereqs (see docs/03-复现指南.md):
 #   eval/assets/input_excerpt_29_37.mp4   input video trimmed to the common window
 #   eval/assets/hero_track4_ghost.mp4     render_rollout.py --comparison ghost (640x480)
 #   eval/assets/formation_raw.mp4         render_formation.py (960x540, 9-robot single scene)
