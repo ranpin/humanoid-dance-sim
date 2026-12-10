@@ -1,0 +1,27 @@
+#!/bin/bash
+# 3090: full-length spring GV + SAM2-chunked (SAM3 multiplex OOMs even chunked on 24GB).
+set -uo pipefail
+die(){ echo "FATAL: $1"; exit 1; }
+S=/workspace/workdir/src/projects/xbd3090
+PY="$S/venv/bin/python"
+export PIP_CONFIG_FILE=/dev/null
+export PATH="$HOME/.local/bin:$S/venv/bin:$PATH"
+export CUDA_HOME=/usr/local/cuda
+export PATH="$CUDA_HOME/bin:$PATH"
+V2R="$S/spring-festival-dance-robot/video2robot"
+PH="$V2R/third_party/PromptHMR"
+HFWE="$S/hf_weights"
+WORK="$S/work"
+echo "############ FULL-LENGTH SPRING GV+SAM2 (540p30, static, no detrend) ############"
+mkdir -p "$V2R/data/spring_gv"
+ffmpeg -y -i "$HFWE/data/examples/dance_1.mp4" -vf "scale=-2:540,fps=30" -c:v libx264 -crf 18 -an "$V2R/data/spring_gv/original.mp4" || die prep
+sed -i 's/^tracker: sam3/tracker: sam2/; s/^tracker: sam2/tracker: sam2/; s/^use_gv_orient: false/use_gv_orient: true/; s/^run_post_opt: true/run_post_opt: false/; s/^run_post_opt_cam: true/run_post_opt_cam: false/; s/^max_height: 896/max_height: 540/' "$PH/pipeline/config.yaml"
+grep -E "^tracker:|^use_gv_orient:|^max_height:|^run_post_opt" "$PH/pipeline/config.yaml"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_ENDPOINT=https://hf-mirror.com HF_HUB_DISABLE_XET=1
+cd "$V2R"
+"$PY" scripts/extract_pose.py --project data/spring_gv --static-camera || die extract
+"$PY" scripts/convert_to_robot.py --project data/spring_gv --all-tracks || die convert
+mkdir -p "$WORK/output"; cd "$V2R/data/spring_gv"
+cp -v robot_motion*.pkl smplx*.npz smplx_tracks.json original.mp4 "$WORK/output/" 2>/dev/null || true
+ls -la "$WORK/output"
+echo "############ PC3090 FULL GV DONE ############"

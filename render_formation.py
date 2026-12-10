@@ -27,7 +27,7 @@ import imageio.v2 as imageio
 import mujoco
 import numpy as np
 
-ROBOT_XML = "/Users/ranpin/projects/SuperMimic-MuJoCo/supermimic/assets/robots/g1_29dof.xml"
+ROBOT_XML = "/Users/ranpin/projects/supermimic-boneseed-recon/boneseed_assets/robot/g1.xml"
 N = 9
 W, H = 960, 540
 FOVY = 45.0  # model default; horizontal half-angle tan = tan(fovy/2) * aspect
@@ -111,12 +111,24 @@ def main():
     ap.add_argument("--max-frames", type=int, default=None)
     ap.add_argument("--min-sep", type=float, default=0.5,
                     help="min pairwise xy separation (m) for visualization; 0 disables")
+    ap.add_argument("--num-robots", type=int, default=9,
+                    help="number of robots in the formation (must match rollout axis 1)")
+    ap.add_argument("--bright", action="store_true",
+                    help="add camera headlight + lighten floor for a less dark render")
+    ap.add_argument("--fixed-cam", action="store_true",
+                    help="lock azimuth/lookat (no yaw-follow) for a stable canvas like the spring demo")
+    ap.add_argument("--az-offset", type=float, default=180.0,
+                    help="deg added to mean dancer yaw for fixed azimuth; calibrate to G1 forward axis")
     args = ap.parse_args()
+
+    global N
+    N = args.num_robots
 
     d = np.load(args.rollout, allow_pickle=True)
     root_p = d["root_p"].astype(np.float64)
     root_q = d["root_quat"].astype(np.float64)  # wxyz
     dof = d["q"].astype(np.float64)
+    assert root_p.shape[1] == N, f"rollout has {root_p.shape[1]} robots, --num-robots={N}"
     T = root_p.shape[0]
     if args.max_frames:
         T = min(T, args.max_frames)
@@ -133,6 +145,11 @@ def main():
         print(f"min-sep visualization: enforced >= {args.min_sep}m pairwise xy separation")
 
     model = build_model()
+    if args.bright:
+        model.vis.headlight.ambient = [0.8, 0.8, 0.8]
+        model.vis.headlight.diffuse = [0.7, 0.7, 0.7]
+        model.light_ambient[:] = [0.55, 0.55, 0.55]
+        model.geom_rgba[0] = [0.22, 0.24, 0.28, 1.0]  # floor
     data = mujoco.MjData(model)
     assert model.nq == N * 36, f"nq={model.nq}, expected {N * 36}"
     base_adr, dof_adr = [], []
@@ -158,8 +175,8 @@ def main():
     cent_s = np.stack([smooth(cents[:, 0]), smooth(cents[:, 1])], 1)
     yaw_s = smooth(np.unwrap(mean_yaw_t))
     yaw_span = float(np.degrees(yaw_s.max() - yaw_s.min()))
-    follow_yaw = yaw_span > 15.0
-    fixed_az = float(np.degrees(yaw_s.mean()) + 180.0)
+    follow_yaw = yaw_span > 15.0 and not args.fixed_cam
+    fixed_az = float(np.degrees(yaw_s.mean()) + args.az_offset)
 
     rel = np.linalg.norm(root_p[:T, :, :2] - cent_s[:, None, :], axis=-1)
     r_max = float(rel.max())
@@ -170,7 +187,7 @@ def main():
 
     cam = mujoco.MjvCamera()
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-    cam.elevation = -12.0
+    cam.elevation = -20.0
     cam.distance = dist
 
     renderer = mujoco.Renderer(model, height=H, width=W)

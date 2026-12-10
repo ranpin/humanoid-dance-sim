@@ -16,3 +16,8 @@ eval/**/*.npz
 eval/**/*.mp4
 eval/**/*.png
 eval/**/*.video.json
+
+# spring GV experiment (2026-12-10): scripts tracked; videos/inputs are local artifacts
+spring_gv/videos/
+spring_gv/gv_out/
+spring_gv/**/*.log
