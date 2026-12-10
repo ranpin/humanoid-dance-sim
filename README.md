@@ -31,7 +31,12 @@
 - `make_label.py` / `composite_demo_videos.sh` — 中文标签条渲染与 ffmpeg 合成
 - `motions/spring/` — 9 名舞者重定向动作 + `spring_excerpts.pkl` 共窗选段
 - `eval/` — 评测产物（evaluation.json / tracking_metrics.json）
+- `spring_gv/` — 春晚全长 GV 朝向延伸实验（脚本入库，视频/输入本地 gitignored）
 - `docs/` — demo 页（GitHub Pages）
+
+## 延伸实验：GV 朝向（2026-12-10）
+
+对干净固定机位源，GVHMR 稳定朝向覆盖是**负优化**（同视频 return 0.64–0.76 → 0.25–0.49）；GV 适用于移动机位 yaw 漂移场景。好看版＝默认朝向基线 rollout + 提亮渲染（`spring_gv/videos/spring_default_good_sbs.mp4`）。两正交维度（参考源 × 执行方式）与完整结论见 [docs/SPRING_GV.md](docs/SPRING_GV.md)。
 
 ## 复现
 
